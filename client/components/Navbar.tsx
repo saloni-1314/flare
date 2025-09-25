@@ -58,7 +58,7 @@ export default function Navbar() {
                   <DropdownMenuLabel>Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => navigate(role ? `/${role}` : "/")}>Profile</DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => navigate("/settings")}>Settings</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate(role === "admin" ? "/admin#settings" : role === "faculty" ? "/faculty#mentorship" : "/student#feedback")}>Settings</DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => { logout(); navigate("/"); }}>Logout</DropdownMenuItem>
                 </DropdownMenuContent>
