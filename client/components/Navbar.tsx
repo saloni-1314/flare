@@ -1,6 +1,8 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/auth";
 import { Button } from "@/components/ui/button";
+import { Bell } from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export default function Navbar() {
   const { role, user, logout } = useAuth();
@@ -41,19 +43,29 @@ export default function Navbar() {
         </nav>
         <div className="flex items-center gap-2">
           {role && (
-            <div className="hidden sm:block text-sm text-muted-foreground mr-2">
-              {user && ("studentId" in user || "facultyId" in user || "adminId" in user) ? (
-                <span>
-                  {user.name} · {"studentId" in user ? user.studentId : "facultyId" in user ? user.facultyId : user.adminId}
-                </span>
-              ) : null}
-            </div>
+            <>
+              <button className="relative inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-accent">
+                <Bell className="h-4 w-4" />
+                <span className="absolute -right-0.5 -top-0.5 inline-flex h-2 w-2 rounded-full bg-red-500" />
+              </button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="hidden sm:inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm">
+                    {user?.name ?? "User"} · {"studentId" in (user || {}) ? (user as any).studentId : "facultyId" in (user || {}) ? (user as any).facultyId : (user as any)?.adminId}
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => navigate(role ? `/${role}` : "/")}>Profile</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate("/settings")}>Settings</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => { logout(); navigate("/"); }}>Logout</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
           )}
-          {role ? (
-            <Button variant="outline" onClick={() => { logout(); navigate("/"); }}>Logout</Button>
-          ) : (
-            <Button onClick={() => navigate("/")}>Login</Button>
-          )}
+          {!role && <Button onClick={() => navigate("/")}>Login</Button>}
         </div>
       </div>
     </header>
