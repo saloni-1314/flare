@@ -28,7 +28,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/student" element={<StudentDashboard />} />
-            <Route path="/faculty" element={<FacultyDashboard />} />
+            <Route path="/faculty" element={<ErrorBoundary><FacultyDashboard /></ErrorBoundary>} />
             <Route path="/admin" element={<AdminDashboard />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
