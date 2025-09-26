@@ -156,7 +156,7 @@ export default function FacultyDashboard() {
               <TabsContent value="overview" className="space-y-6">
                 <section className="grid gap-6 md:grid-cols-4">
                   <StatCard className="md:col-span-1" title="Total Students" value={counts.total} icon={<Icons.Users className="h-5 w-5" />} border="from-blue-500" />
-                  <StatCard title="Green Zone" value={counts.green} icon={<TrendingUp className="h-5 w-5" />} border="from-emerald-500" valueClass="text-emerald-600" />
+                  <StatCard title="Green Zone" value={counts.green} icon={<Icons.TrendingUp className="h-5 w-5" />} border="from-emerald-500" valueClass="text-emerald-600" />
                   <StatCard title="Yellow Zone" value={counts.yellow} icon={<AlertTriangle className="h-5 w-5 text-amber-500" />} border="from-amber-500" valueClass="text-amber-600" />
                   <StatCard title="Red Zone" value={counts.red} icon={<AlertTriangle className="h-5 w-5 text-red-500" />} border="from-red-500" valueClass="text-red-600" />
 
