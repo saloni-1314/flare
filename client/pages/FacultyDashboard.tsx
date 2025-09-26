@@ -205,7 +205,7 @@ export default function FacultyDashboard() {
                     </CardHeader>
                     <CardContent className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       <Button variant="secondary" className="justify-start"><Icons.Edit3 className="mr-2 h-4 w-4" /> Update Records</Button>
-                      <Button variant="secondary" className="justify-start"><Download className="mr-2 h-4 w-4" /> Export CSV</Button>
+                      <Button variant="secondary" className="justify-start"><Icons.Download className="mr-2 h-4 w-4" /> Export CSV</Button>
                       <Button variant="secondary" className="justify-start"><Bell className="mr-2 h-4 w-4" /> Alerts</Button>
                     </CardContent>
                   </Card>
