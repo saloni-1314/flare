@@ -614,7 +614,7 @@ function AddEditFaculty({ initial, onSubmit }: { initial?: FacultyRec; onSubmit:
   const [id, setId] = useState(initial?.id || "");
   const [name, setName] = useState(initial?.name || "");
   const [dept, setDept] = useState(initial?.dept || "");
-  const [courses, setCourses] = useState(initial?.courses.join(", ") || "");
+  const [courses, setCourses] = useState(initial?.courses?.join(", ") || "");
   return (
     <div className="grid gap-3">
       <Input placeholder="ID" value={id} onChange={(e) => setId(e.target.value)} />
