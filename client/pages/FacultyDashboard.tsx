@@ -250,7 +250,7 @@ export default function FacultyDashboard() {
                         <Input placeholder="Search by name or ID" value={query} onChange={(e) => { setPage(1); setQuery(e.target.value); }} />
                       </div>
                       <div className="ml-auto flex gap-2">
-                        <Button variant="outline" className="gap-2" onClick={() => exportCSV(students.map(s => ({ id: s.studentId, name: s.name, attendance: s.attendance })), "students.csv")}><Download className="h-4 w-4" /> Export</Button>
+                        <Button variant="outline" className="gap-2" onClick={() => exportCSV(students.map(s => ({ id: s.studentId, name: s.name, attendance: s.attendance })), "students.csv")}><Icons.Download className="h-4 w-4" /> Export</Button>
                         <Button className="gap-2" disabled={saving} onClick={() => { setSaving(true); setTimeout(() => { setSaving(false); toast({ title: "Changes saved" }); }, 800); }}>
                           <Icons.Save className="h-4 w-4" /> {saving ? "Saving..." : "Save Changes"}
                         </Button>
