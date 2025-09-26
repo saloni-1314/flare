@@ -308,7 +308,7 @@ export default function FacultyDashboard() {
                                       </DialogHeader>
                                       <div className="text-sm space-y-2">
                                         <div>Attendance: <span className="font-medium">{s.attendance}%</span></div>
-                                        <div>Marks: {Object.entries(s.scores).map(([k,v]) => (<span key={k} className="mr-2">{k}: <span className="font-medium">{v}</span></span>))}</div>
+                                        <div>Marks: {(Object.entries(s.scores) as [string, number][]).map(([k, v]) => (<span key={k} className="mr-2">{k}: <span className="font-medium">{v}</span></span>))}</div>
                                         <div>Backlogs: <span className="font-medium">{risk.backlogCount}</span></div>
                                         <div>Risk Score: <span className="font-medium">{risk.score}</span></div>
                                       </div>
@@ -504,7 +504,7 @@ function AlertRow({ s, subtle }: { s: any; subtle?: boolean }) {
             </DialogHeader>
             <div className="text-sm space-y-2">
               <div>Attendance: <span className="font-medium">{s.attendance}%</span></div>
-              <div>Marks: {Object.entries(s.scores).map(([k,v]) => (<span key={k} className="mr-2">{k}: <span className="font-medium">{v}</span></span>))}</div>
+              <div>Marks: {(Object.entries(s.scores) as [string, number][]).map(([k, v]) => (<span key={k} className="mr-2">{k}: <span className="font-medium">{v}</span></span>))}</div>
               <div>Backlogs: <span className="font-medium">{risk.backlogCount}</span></div>
               <div>Risk Score: <span className="font-medium">{risk.score}</span></div>
             </div>
