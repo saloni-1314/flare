@@ -13,7 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { Pie, PieChart, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, LineChart, Line, Legend } from "recharts";
-import { Users, TrendingUp, AlertTriangle, Bell, Settings, Download, Edit3, Save } from "lucide-react";
+import * as Icons from "lucide-react";
 
 interface StudentRow {
   name: string;
