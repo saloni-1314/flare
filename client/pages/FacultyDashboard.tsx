@@ -139,7 +139,7 @@ export default function FacultyDashboard() {
                     <Icons.AlertTriangle className="h-4 w-4" /> Critical Alerts: {counts.red}
                   </span>
                   <Button variant="outline" className="gap-2"><Icons.Download className="h-4 w-4" /> Export</Button>
-                  <Button variant="outline" className="gap-2"><Bell className="h-4 w-4" /> Notifications</Button>
+                  <Button variant="outline" className="gap-2"><Icons.Bell className="h-4 w-4" /> Notifications</Button>
                   <Button variant="outline" className="gap-2"><Settings className="h-4 w-4" /> Settings</Button>
                 </div>
               </div>
